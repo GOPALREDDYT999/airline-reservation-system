@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking</title>
+    <style>
+        body { font-family: Arial; background:#e8eaf6; }
+        .box {
+            width:420px; margin:80px auto; padding:20px;
+            background:white; border-radius:8px;
+        }
+        input, select, button {
+            width:100%; padding:8px; margin:6px 0;
+        }
+        button { background:#3f51b5; color:white; border:none; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🎟 Passenger Details</h2>
+    <form method="post">
+        <input name="passenger" placeholder="Passenger Full Name" required>
+        <input type="number" placeholder="Age">
+        <select>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+        <input type="text" placeholder="ID Proof (Aadhar/Passport)">
+        <button type="submit">Confirm Booking</button>
+    </form>
+</div>
+
+</body>
+</html>

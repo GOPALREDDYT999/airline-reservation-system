@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Flights</title>
+    <style>
+        body { font-family: Arial; background:#fffde7; }
+        .box {
+            width:700px; margin:50px auto; padding:20px;
+            background:white; border-radius:8px;
+        }
+        input, button {
+            padding:8px; margin:5px;
+        }
+        table {
+            width:100%; border-collapse:collapse; margin-top:20px;
+        }
+        th, td {
+            border:1px solid #ccc; padding:8px; text-align:center;
+        }
+        th { background:#fbc02d; }
+        button { background:#f9a825; border:none; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🔍 Search Flights</h2>
+    <form method="post">
+        <input name="source" placeholder="Source City" required>
+        <input name="destination" placeholder="Destination City" required>
+        <input type="date">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if flights %}
+    <table>
+        <tr>
+            <th>Source</th>
+            <th>Destination</th>
+            <th>Date</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+        {% for f in flights %}
+        <tr>
+            <td>{{f[1]}}</td>
+            <td>{{f[2]}}</td>
+            <td>{{f[3]}}</td>
+            <td>₹{{f[4]}}</td>
+            <td><a href="/book/{{f[0]}}">Book</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>No flights found.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>

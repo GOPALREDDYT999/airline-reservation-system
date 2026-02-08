@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: Arial; background:#eceff1; }
+        .box {
+            width:800px; margin:40px auto; padding:20px;
+            background:white; border-radius:8px;
+        }
+        table {
+            width:100%; border-collapse:collapse;
+        }
+        th, td {
+            border:1px solid #aaa; padding:8px; text-align:center;
+        }
+        th { background:#607d8b; color:white; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🛠 Admin – Booking Report</h2>
+    <table>
+        <tr>
+            <th>User</th>
+            <th>Flight ID</th>
+            <th>Passenger Name</th>
+        </tr>
+        {% for b in bookings %}
+        <tr>
+            <td>{{b[1]}}</td>
+            <td>{{b[2]}}</td>
+            <td>{{b[3]}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>
